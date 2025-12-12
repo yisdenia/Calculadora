@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora % - YisdeniaM</title>
+    <style>
+        * { 
+            margin: 0; 
+            padding: 0; 
+            box-sizing: border-box; 
+            font-family: 'Segoe UI', Arial, sans-serif; 
+        }
+        
+        body { 
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); 
+            min-height: 100vh; 
+            padding: 15px; 
+            display: flex; 
+            align-items: center; 
+            justify-content: center; 
+        }
+        
+        .container { 
+            background: white; 
+            border-radius: 15px; 
+            padding: 20px; 
+            width: 100%; 
+            max-width: 350px; 
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15); 
+        }
+        
+        h1 { 
+            text-align: center; 
+            color: #333; 
+            margin-bottom: 5px; 
+            font-size: 1.4em; 
+        }
+        
+        .subtitle { 
+            text-align: center; 
+            color: #666; 
+            margin-bottom: 20px; 
+            font-size: 0.85em; 
+        }
+        
+        .input-group { 
+            margin-bottom: 18px; 
+        }
+        
+        label { 
+            display: block; 
+            margin-bottom: 6px; 
+            color: #444; 
+            font-weight: 600; 
+            font-size: 0.95em; 
+        }
+        
+        input { 
+            width: 100%; 
+            padding: 14px; 
+            font-size: 18px; 
+            border: 2px solid #e0e0e0; 
+            border-radius: 10px; 
+            text-align: right; 
+            background: #f8f9fa; 
+            transition: all 0.3s; 
+        }
+        
+        input:focus { 
+            outline: none; 
+            border-color: #667eea; 
+            background: white; 
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1); 
+        }
+        
+        .quick-percentages { 
+            display: grid; 
+            grid-template-columns: repeat(5, 1fr); 
+            gap: 8px; 
+            margin: 12px 0; 
+        }
+        
+        .percent-btn { 
+            padding: 12px 0; 
+            border: none; 
+            border-radius: 8px; 
+            background: #eef2ff; 
+            color: #667eea; 
+            font-weight: bold; 
+            font-size: 16px; 
+            cursor: pointer; 
+            transition: all 0.2s; 
+        }
+        
+        .percent-btn:hover { 
+            background: #dbe4ff; 
+        }
+        
+        .percent-btn.active { 
+            background: #667eea; 
+            color: white; 
+            transform: translateY(-2px); 
+            box-shadow: 0 4px 8px rgba(102, 126, 234, 0.3); 
+        }
+        
+        .result { 
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%); 
+            border-radius: 12px; 
+            padding: 20px; 
+            text-align: center; 
+            margin: 20px 0; 
+            border-left: 5px solid #667eea; 
+        }
+        
+        .result-value { 
+            font-size: 2.2em; 
+            font-weight: 800; 
+            color: #333; 
+            margin: 8px 0; 
+            letter-spacing: 0.5px; 
+        }
+        
+        .result-detail { 
+            color: #666; 
+            font-size: 0.9em; 
+        }
+        
+        .signature { 
+            text-align: center; 
+            color: #888; 
+            font-size: 0.8em; 
+            margin-top: 15px; 
+            padding-top: 15px; 
+            border-top: 1px solid #eee; 
+        }
+        
+        @media (max-width: 380px) {
+            .container { 
+                padding: 15px; 
+                border-radius: 12px; 
+            }
+            
+            .quick-percentages { 
+                gap: 6px; 
+            }
+            
+            .percent-btn { 
+                padding: 10px 0; 
+                font-size: 14px; 
+            }
+            
+            .result-value { 
+                font-size: 1.8em; 
+            }
+            
+            input { 
+                padding: 12px; 
+                font-size: 16px; 
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🧮 Calculadora de Porcentaje</h1>
+        <p class="subtitle">Calcula cualquier porcentaje fácilmente</p>
+        
+        <div class="input-group">
+            <label>MONTO:</label>
+            <input type="text" 
+                   id="amount" 
+                   value="2.000" 
+                   placeholder="Ej: 1.000, 20.000"
+                   inputmode="numeric">
+        </div>
+        
+        <div class="input-group">
+            <label>PORCENTAJE:</label>
+            <input type="number" 
+                   id="percentage" 
+                   value="20" 
+                   min="0" 
+                   max="1000" 
+                   step="1"
+                   inputmode="numeric">
+            
+            <div class="quick-percentages">
+                <button class="percent-btn" data-percent="10">10%</button>
+                <button class="percent-btn active" data-percent="20">20%</button>
+                <button class="percent-btn" data-percent="30">30%</button>
+                <button class="percent-btn" data-percent="40">40%</button>
+                <button class="percent-btn" data-percent="50">50%</button>
+            </div>
+        </div>
+        
+        <div class="result">
+            <div class="result-value" id="result">400</div>
+            <div class="result-detail" id="result-detail">20% de 2.000</div>
+        </div>
+        
+        <div class="signature">
+            Diseñado por <strong>YisdeniaM</strong>
+        </div>
+    </div>
+
+    <script>
+        // =============================================
+        // FUNCIÓN PRINCIPAL - FORMATO CORREGIDO
+        // =============================================
+        function formatNumberWithSeparators(num) {
+            // Convertir a string y limpiar
+            let str = num.toString().replace(/\D/g, '');
+            
+            // Si está vacío o es 0
+            if (str === '' || str === '0') return '0';
+            
+            // Agregar puntos cada 3 dígitos desde el final
+            let formatted = '';
+            let count = 0;
+            
+            // Recorrer de derecha a izquierda
+            for (let i = str.length - 1; i >= 0; i--) {
+                formatted = str[i] + formatted;
+                count++;
+                
+                // Agregar punto cada 3 dígitos, pero no al principio
+                if (count === 3 && i > 0) {
+                    formatted = '.' + formatted;
+                    count = 0;
+                }
+            }
+            
+            return formatted;
+        }
+        
+        // =============================================
+        // FUNCIÓN PARA FORMATEAR LA ENTRADA
+        // =============================================
+        function formatAmountInput() {
+            const input = document.getElementById('amount');
+            const cursorPos = input.selectionStart;
+            let value = input.value;
+            
+            // Guardar posición del cursor relativa al final
+            const charsFromEnd = value.length - cursorPos;
+            
+            // Limpiar todo excepto números
+            let cleanValue = value.replace(/[^\d]/g, '');
+            
+            // Si está vacío, mostrar 0
+            if (cleanValue === '') {
+                input.value = '0';
+                input.setSelectionRange(1, 1); // Cursor después del 0
+                return 0;
+            }
+            
+            // Eliminar ceros a la izquierda (excepto si es solo "0")
+            if (cleanValue.length > 1) {
+                cleanValue = cleanValue.replace(/^0+/, '');
+            }
+            
+            // Formatear con separadores de miles
+            let formatted = formatNumberWithSeparators(cleanValue);
+            
+            // Actualizar el input
+            input.value = formatted;
+            
+            // Calcular nueva posición del cursor
+            // Mantener el cursor en una posición relativa similar desde el final
+            const newCharsFromEnd = Math.min(charsFromEnd, formatted.length);
+            const newCursorPos = formatted.length - newCharsFromEnd;
+            
+            // Colocar el cursor
+            setTimeout(() => {
+                input.setSelectionRange(newCursorPos, newCursorPos);
+            }, 10);
+            
+            return parseInt(cleanValue) || 0;
+        }
+        
+        // =============================================
+        // FUNCIÓN PARA CALCULAR
+        // =============================================
+        function calculate() {
+            const amountInput = document.getElementById('amount');
+            const percentageInput = document.getElementById('percentage');
+            
+            // Obtener valores numéricos
+            const amount = parseInt(amountInput.value.replace(/\./g, '')) || 0;
+            const percentage = parseInt(percentageInput.value) || 0;
+            
+            // Calcular resultado
+            const result = Math.round((amount * percentage) / 100);
+            
+            // Formatear para mostrar
+            const formattedAmount = formatNumberWithSeparators(amount);
+            const formattedResult = formatNumberWithSeparators(result);
+            
+            // Actualizar la interfaz
+            document.getElementById('result').textContent = formattedResult;
+            document.getElementById('result-detail').textContent = `${percentage}% de ${formattedAmount}`;
+            
+            // Actualizar botones activos
+            document.querySelectorAll('.percent-btn').forEach(btn => {
+                const btnPercent = parseInt(btn.dataset.percent);
+                btn.classList.toggle('active', btnPercent === percentage);
+            });
+        }
+        
+        // =============================================
+        // EVENTOS
+        // =============================================
+        
+        // Formatear y calcular cuando se escribe en el monto
+        document.getElementById('amount').addEventListener('input', function() {
+            formatAmountInput();
+            calculate();
+        });
+        
+        // Calcular cuando cambia el porcentaje
+        document.getElementById('percentage').addEventListener('input', calculate);
+        
+        // Botones de porcentaje rápido
+        document.querySelectorAll('.percent-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                const percent = this.dataset.percent;
+                document.getElementById('percentage').value = percent;
+                calculate();
+            });
+        });
+        
+        // Permitir navegación y borrado en el input del monto
+        document.getElementById('amount').addEventListener('keydown', function(e) {
+            // Permitir todas las teclas de control y navegación
+            const allowedKeys = [
+                'Backspace', 'Delete', 
+                'ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown',
+                'Home', 'End', 'Tab', 'Enter',
+                'Control', 'Shift', 'Alt', 'Meta'
+            ];
+            
+            if (allowedKeys.includes(e.key) || e.ctrlKey || e.metaKey || e.altKey) {
+                return;
+            }
+            
+            // Permitir solo números (0-9)
+            if (!/\d/.test(e.key)) {
+                e.preventDefault();
+            }
+        });
+        
+        // Atajos de teclado
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                document.getElementById('amount').value = '0';
+                document.getElementById('percentage').value = '20';
+                formatAmountInput();
+                calculate();
+                document.getElementById('amount').focus();
+            }
+            
+            if (e.key === 'Enter') {
+                calculate();
+            }
+        });
+        
+        // =============================================
+        // INICIALIZACIÓN
+        // =============================================
+        
+        // Asegurar formato inicial
+        setTimeout(() => {
+            formatAmountInput();
+            calculate();
+        }, 100);
+        
+        // Mensaje de confirmación
+        console.log('✅ Calculadora por YisdeniaM - Formato corregido');
+        console.log('📱 Formato: 2.000, 20.000, 200.000, 2.000.000');
+    </script>
+</body>
+</html>
